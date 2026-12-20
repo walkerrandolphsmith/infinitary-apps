@@ -14,6 +14,7 @@ import { themeFrameStyle, useThemeColorsDrawn } from "../../app/colorTheme";
 import { offerNotTypingKey } from "../../app/focusLanding";
 import { fontFrameStyle, useFontsDrawn } from "../../app/fonts";
 import { framePrivacy, useFramePrivacy } from "../../app/privateFrames";
+import { hideShownPrivate, pageShowsPrivate } from "../../app/privateOnScreen";
 import { railsFolded } from "../../app/shellLayout";
 import { useShellStore } from "../../app/store";
 import { reportFrameTyping } from "../../app/typingMarkState";
@@ -204,6 +205,14 @@ export function useFrameController(
             .catch(() => {});
         },
         onAsking: (asking) => specRef.current.onAsking?.(asking),
+        // A page's word that it draws a shown detail counts only from the frame that holds focus, where a press can
+        // show one; a card's own script elsewhere cannot keep the window's Esc hiding (docs/live-prototype-security.md).
+        onPrivateShown: (page, shown) => {
+          if (!shown || document.activeElement === frameRef.current) pageShowsPrivate(page, shown);
+        },
+        onPrivateHide: () => {
+          if (document.activeElement === frameRef.current) hideShownPrivate();
+        },
         onTyping: (typing) => {
           if (typing === undefined) forgetTyping();
           else {
