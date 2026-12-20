@@ -4441,6 +4441,7 @@ projectsSetupBatchWork	work
 projectsSetupDeliveryDirectPr		
 projectsSetupDeliveryLocalOnly		
 projectsSetupDeliveryQueuePr		
+projectsSetupFolderElsewhere	computer	
 projectsSetupLeftFolder		
 projectsSetupPanels	count	count
 projectsSetupRunbooks	count	count
@@ -4945,6 +4946,7 @@ settingsAccountsWaiting	accounts,count	count
 settingsAddProjectAdd		
 settingsAddProjectAddFolder		
 settingsAddProjectAdded	name	
+settingsAddProjectAddedCopy	computer,name	
 settingsAddProjectAddedGit	name	
 settingsAddProjectAddedLeftFolder	name	
 settingsAddProjectAddedMark		
@@ -4953,6 +4955,7 @@ settingsAddProjectAlreadyAdded	name
 settingsAddProjectClose		
 settingsAddProjectFind		
 settingsAddProjectFirstmate		
+settingsAddProjectFolderCopied	computer	
 settingsAddProjectFolderHere		
 settingsAddProjectFolderOn	computer	
 settingsAddProjectFolderPathOn	computer	
