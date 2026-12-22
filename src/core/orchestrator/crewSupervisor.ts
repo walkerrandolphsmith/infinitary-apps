@@ -51,6 +51,7 @@ import { CrewToolHooks } from "./crewToolHooks";
 import { CrewTurns } from "./crewTurns";
 import { CrewUpdates } from "./crewUpdates";
 import { CrewWatch } from "./crewWatch";
+import { critiqueHolds } from "./critiqueHold";
 import { mergeCardBehindWake } from "./deliveryWakes";
 import { ForgeSignInWaits } from "./forgeSignInWaits";
 import { HoldRules } from "./holdRules";
@@ -66,7 +67,7 @@ import { mergeHold, standingAuthorization } from "./mergeAuthorization";
 import { MergeDirections } from "./mergeDirections";
 import { approvalOwner } from "./mergeIssuerWords";
 import { momentsUnsaid } from "./momentsUnsaid";
-import { critiqueHolds } from "./planCritiques";
+import { endCritiqueAway } from "./planCritiques";
 import {
   checkPlanDeclaration,
   type PlanStartHost,
@@ -449,6 +450,7 @@ export class CrewSupervisor {
       readAfterTurn: (taskId) => {
         if (this.holdReadable) this.watch.readAfterTurn(taskId);
       },
+      critiqueShown: (card) => endCritiqueAway(options.tasks, card),
       critiqueHold: (card, closeOut) =>
         critiqueHolds(
           card.taskId ? options.tasks.get(card.taskId) : undefined,
