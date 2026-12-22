@@ -156,6 +156,7 @@ export function startHomeCrew({
   feedback,
   leftBehind,
   loadLine,
+  loadScheduler,
   files,
   availableModels,
   quota,
@@ -238,6 +239,7 @@ export function startHomeCrew({
   feedback?: FeedbackHost;
   leftBehind: ReturnType<LeftoverPrograms["leftBehind"]>;
   loadLine: HomeDevices["loadLine"];
+  loadScheduler: HomeDevices["scheduler"];
   files: ReturnType<typeof startHomeFiles>;
   availableModels: HomeRouting["availableModels"];
   quota: QuotaService;
@@ -573,7 +575,12 @@ export function startHomeCrew({
             forTask: (taskId: string) => withJobStop(loadLine.forTask(taskId), jobs, taskId),
             available: (machine: string) =>
               machine === LOCAL_MACHINE_ID ||
-              (placed.keepsTaskCommands(machine) && computerLoads.supports(machine)),
+              (placed.keepsTaskCommands(machine) &&
+                computerLoads.supports(machine) &&
+                loadScheduler.grantsLoad(machine)),
+            // Read at each conversation's start (docs/heavy-runs.md, "When the scheduler is off").
+            scheduled: (machine: string) =>
+              loadScheduler.isOn(machine === LOCAL_MACHINE_ID ? null : machine),
           },
         }
       : {}),

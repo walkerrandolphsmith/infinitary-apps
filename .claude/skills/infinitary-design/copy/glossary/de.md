@@ -124,6 +124,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | harness (the program the crew runs in, which enforces its rules) | Laufumgebung | Feminine; "Infinitary ist seine eigene Laufumgebung". |
 | header (a request header) | Header | Masculine, plural "Header"; in the custom API form, the usage reporting form, Settings → General's organization rows for the crew's browser and the administrator guide. |
 | heartbeat (the metric a computer sends its collector) | Heartbeat | Masculine; the established IT word. |
+| heavy run (a build, a test suite or another heavy command a crewmate declares) | aufwendiger Lauf | As in „die Warteschlange für aufwendige Läufe“, the heavy-run line. |
 | held (a batch that stopped) | angehalten | "Bündel angehalten", "Seit {since} angehalten"; "pausiert" stays for what a person pauses. |
 | hold (on a task) | zurückhalten | "sobald sie nicht mehr zurückgehalten wird" instead of a noun |
 | holds an override passes (named on a task's Activity) | asking first: das Fragen vorher; the open decisions: die offenen Entscheidungen; the waits: das Warten auf andere Arbeit; the open parts: die offenen Teile; the checks: die Überprüfungen; the delivery proof: der Nachweis der Auslieferung; the saved story: die gespeicherte Geschichte; the heavy-run line: die Warteschlange für aufwendige Läufe; the cost limit: die Kostengrenze; a retired hold: ein Halt, den es nicht mehr gibt | Joined as one list in the reader's language on the line. |
@@ -239,6 +240,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | stop | stoppen | |
 | story (a change's) | Geschichte | |
 | subscription | Abo | The short everyday word. |
+| System resource scheduler (a computer's switch; heavy runs wait their turn) | Systemressourcen-Planer | The per-computer switch under „Während er arbeitet“; the hyphen keeps the compound readable. |
 | tablet | Tablet | Neuter ("das Tablet"); an iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | Tag | Git's own word, kept as in German developer tools; neuter, "das Tag". "Ein Tag erreicht" for work a tag holds. |
 | tag (a project's name for a kind of task) | Tag | The loanword the app's catalog already uses and German software commonly says; neuter ("das Tag", "ein Tag"), plural "Tags". Tagging a task is "taggen" ("getaggt"), and a task "trägt" its tags. |

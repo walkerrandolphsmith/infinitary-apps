@@ -111,6 +111,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | harness (what the first mate and crew run in) | harness | Kept in English, as Brazilian developer writing about agents keeps it; masculine ("o harness"). |
 | header (a request's) | cabeçalho | |
 | heartbeat (a computer's regular report to the collector) | sinal de vida | |
+| heavy run (a build, a test suite or another heavy command a crewmate declares) | execução pesada | As in "a fila de execuções pesadas", the heavy-run line. |
 | held (a batch that stopped) | retido | "Lote retido", "Retido desde as {since}"; the same verb as "a retém" on a merge a rule holds. |
 | hold (on a task) | retenção | "está retida", "quando a retenção acabar"; as in "a retém" for a merge. |
 | holds an override passes (named on a task's Activity) | asking first: a consulta prévia; the open decisions: as decisões em aberto; the waits: as esperas; the open parts: as partes em aberto; the checks: as verificações; the delivery proof: a prova de entrega; the saved story: a história salva; the heavy-run line: a fila de execuções pesadas; the cost limit: o limite de custo; a retired hold: uma retenção que não existe mais | Joined as one list in the reader's language on the line. |
@@ -232,6 +233,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | story (a change's) | história | |
 | subscription | assinatura | |
 | switch (a setting's on/off control) | botão | Never "chave", which already means a key. |
+| System resource scheduler (a computer's switch; heavy runs wait their turn) | Agendador de recursos do sistema | The per-computer switch under "Enquanto trabalha"; a name, so it keeps its capital mid-sentence. |
 | tab | aba | |
 | tablet | tablet | Masculine ("o tablet"); an iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | tag | Kept as Git says it, feminine ("uma tag"); a task's tag stays "etiqueta", so the two never meet. |

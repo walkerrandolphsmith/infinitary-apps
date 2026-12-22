@@ -130,6 +130,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | harness (the program the crew runs in, which enforces its rules) | środowisko uruchomieniowe | "Infinitary to własne środowisko uruchomieniowe". |
 | header (a request header) | nagłówek | In the custom API form, the usage reporting form and Settings → General's organization rows for the crew's browser. |
 | heartbeat (a computer's regular report to the collector) | puls | As Azure Monitor's Polish names it. |
+| heavy run (a build, a test suite or another heavy command a crewmate declares) | ciężkie uruchomienie | As in „kolejka ciężkich uruchomień”, the heavy-run line. |
 | held (a batch that stopped) | wstrzymany | "Pakiet wstrzymany", "Wstrzymany od {since}"; "pauza" stays for what a person pauses. |
 | hold (on a task) | blokować, blokada | "gdy tylko nic nie będzie go blokować". |
 | holds an override passes (named on a task's Activity) | asking first: pytanie na początku; the open decisions: otwarte decyzje; the waits: oczekiwanie na inną pracę; the open parts: otwarte części; the checks: kontrole; the delivery proof: potwierdzenie dostarczenia; the saved story: zapisany opis zmiany; the heavy-run line: kolejka ciężkich uruchomień; the cost limit: limit kosztów; a retired hold: blokada, której już nie ma | Joined as one list in the reader's language on the line. |
@@ -262,6 +263,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | stop (a batch) | przerwać | "Przerwij pakiet", "przerwany przez ciebie"; kept apart from "wstrzymany", a held batch; a task is still "zatrzymać". |
 | story (a change's) | opis zmiany | What a change says about itself; "historia" would read as a log of the past. |
 | subscription | subskrypcja | |
+| System resource scheduler (a computer's switch; heavy runs wait their turn) | Planista zasobów systemowych | The per-computer switch under „Gdy pracuje”; a name, so it keeps its capital mid-sentence and declines ("Planistę", "Planisty"). |
 | tab (a task's or a panel's) | zakładka | Never "karta", which is a card. |
 | tablet | tablet | Masculine ("tablety"); an iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | tag | Git's own word, as Polish developer tools say it; "tag osiągnięty" for work a tag holds. |

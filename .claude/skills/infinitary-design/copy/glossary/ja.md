@@ -121,6 +121,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | harness (what the first mate and crew run in) | ハーネス | The administrator guide's word, as Claude Code and Codex docs say it in Japanese. |
 | header (an extra request header) | ヘッダー | Long-vowel mark. |
 | heartbeat (a computer's periodic report) | ハートビート | Plain loanword, as monitoring tools say. |
+| heavy run (a build, a test suite or another heavy command a crewmate declares) | 重い実行 | As in 重い実行の順番待ち, the heavy-run line. |
 | held (a batch that stopped) | 保留中 | The same word as a merge a rule holds (保留しています); 一時停止 stays for what a person pauses. |
 | hold (on a task) | 保留 | 「保留が解ける」 for a hold ending. |
 | holds an override passes (named on a task's Activity) | asking first: 先に確認; the open decisions: 未決の判断; the waits: ほかの作業の待ち; the open parts: 未完了のパート; the checks: チェック; the delivery proof: 完了の証明; the saved story: 保存したストーリー; the heavy-run line: 重い実行の順番待ち; the cost limit: コスト上限; a retired hold: 廃止された項目 | Joined as one list in the reader's language on the line. |
@@ -241,6 +242,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | story (a change's) | ストーリー | |
 | subscription | サブスクリプション | The name on the bill. |
 | System Preferences (macOS 12) | システム環境設定 | macOS 12's own name for what later versions call System Settings. |
+| System resource scheduler (a computer's switch; heavy runs wait their turn) | システムリソーススケジューラー | The per-computer switch under 作業中, with the long-vowel mark like コンピューター. |
 | System Settings (macOS) | システム設定 | macOS's own name. |
 | tablet | タブレット | An iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | タグ | Git's word, as Japanese developer tools say it; the sentence names commits or patterns, which keeps it apart from a task's tag. |

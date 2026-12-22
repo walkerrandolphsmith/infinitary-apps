@@ -113,6 +113,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | harness (the program the crew runs in, which enforces its rules) | entorno de ejecución | "Infinitary es su propio entorno de ejecución". |
 | header (a request's) | encabezado | |
 | heartbeat (the metric a computer sends its collector) | latido | |
+| heavy run (a build, a test suite or another heavy command a crewmate declares) | ejecución pesada | As in "la cola de ejecuciones pesadas", the heavy-run line. |
 | held (a batch that stopped) | retenido | "Lote retenido", "Retenido desde las {since}"; the same verb as "lo retiene" on a merge a rule holds. |
 | hold (on a task) | retención | "está retenida", "cuando termine su retención"; as in "lo retiene" for a merge. |
 | holds an override passes (named on a task's Activity) | asking first: la consulta previa; the open decisions: las decisiones abiertas; the waits: las esperas; the open parts: las partes abiertas; the checks: las comprobaciones; the delivery proof: la prueba de entrega; the saved story: la historia guardada; the heavy-run line: la cola de ejecuciones pesadas; the cost limit: el límite de costo; a retired hold: una retención que ya no existe | Joined as one list in the reader's language on the line. |
@@ -235,6 +236,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | stop | detener | "Detenida". |
 | story (a change's) | historia | |
 | subscription | suscripción | |
+| System resource scheduler (a computer's switch; heavy runs wait their turn) | Programador de recursos del sistema | The per-computer switch under "Mientras trabaja"; a name, so it keeps its capital mid-sentence. |
 | tablet | tableta | An iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | tag | Kept as Git says it, masculine ("un tag"), so it never reads as a task's "etiqueta". |
 | tag (a project's name for a kind of task) | etiqueta | The app's own word ("Etiquetas", "Por etiqueta"), the usual Spanish for a label that sorts things; feminine, plural "etiquetas"; the verb is "etiquetar" and a task "lleva" a tag ("las tareas que la llevan"). |
