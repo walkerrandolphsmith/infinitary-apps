@@ -6500,6 +6500,7 @@ public enum PhoneMessages {
     public static func `settingsLiveVoiceThrough`(`model`: String, `provider`: String) -> String { PhoneWords.format("settingsLiveVoiceThrough", [`model`, `provider`]) }
     public static func `settingsLiveVoiceTurnOn`() -> String { PhoneWords.format("settingsLiveVoiceTurnOn", []) }
     public static func `settingsLiveVoiceTurnOnTitle`(`model`: String) -> String { PhoneWords.format("settingsLiveVoiceTurnOnTitle", [`model`]) }
+    public static func `settingsLiveVoiceUnavailable`(`model`: String) -> String { PhoneWords.format("settingsLiveVoiceUnavailable", [`model`]) }
     public static func `settingsLiveVoiceUnlockBedrock`() -> String { PhoneWords.format("settingsLiveVoiceUnlockBedrock", []) }
     public static func `settingsLiveVoiceUnlockGrok`() -> String { PhoneWords.format("settingsLiveVoiceUnlockGrok", []) }
     public static func `settingsLiveVoiceUnlockOpenai`() -> String { PhoneWords.format("settingsLiveVoiceUnlockOpenai", []) }
@@ -15185,6 +15186,7 @@ extension PhoneWords {
         "settingsLiveVoiceThrough": ["model", "provider"],
         "settingsLiveVoiceTurnOn": [],
         "settingsLiveVoiceTurnOnTitle": ["model"],
+        "settingsLiveVoiceUnavailable": ["model"],
         "settingsLiveVoiceUnlockBedrock": [],
         "settingsLiveVoiceUnlockGrok": [],
         "settingsLiveVoiceUnlockOpenai": [],
