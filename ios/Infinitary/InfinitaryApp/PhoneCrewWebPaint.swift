@@ -107,12 +107,6 @@ extension PhoneCrewPainter {
                          palette: CharacterPainter.Palette) {
         let n = PhoneCrewWeb.tuning.nodes, web = glyph.web, at = glyph.point, light = lightStage(palette)
         // A fixed star keeps its solid and glint at its sky place, as in the galaxy (INF-16390's plan keeps fixed stars as they are).
-        if glyph.star > 0.5 {
-            var plain = glyph
-            plain.web = 0
-            draw(plain, now: now, still: still, in: &context, palette: palette)
-            return
-        }
         if inspected && web > 0.5 && glyph.unfold > 0.5 {
             var opened = glyph
             opened.px *= n.solidUnderPointerPx / CharacterCatalog.shared.ring["glyphPx"]!

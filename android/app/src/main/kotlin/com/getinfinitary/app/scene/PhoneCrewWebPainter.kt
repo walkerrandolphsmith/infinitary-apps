@@ -128,10 +128,6 @@ object PhoneCrewWebPainter {
     ) {
         val n = tuning.nodes; val web = glyph.web; val at = glyph.point; val light = lightStage(palette)
         // A fixed star keeps its solid and glint at its sky place, as in the galaxy (INF-16390's plan keeps fixed stars as they are).
-        if (glyph.star > 0.5) {
-            solid(glyph.copy().also { it.web = 0.0 }, false)
-            return
-        }
         if (inspected && web > 0.5 && glyph.unfold > 0.5) {
             val opened = glyph.copy().also { it.web = 0.0; it.px *= n.solidUnderPointerPx / CharacterCatalog.shared.ring["glyphPx"]!! }
             pen.fill(circlePath(at.x, at.y, opened.size * 0.62), Shading.Color(palette.bg.color(0.55)))
@@ -142,7 +138,7 @@ object PhoneCrewWebPainter {
         val fold = 1 - smooth(0.0, tuning.moment.foldShare, web)
         if (fold > 0.01) solid(glyph.copy().also { it.web = 0.0; it.px *= 0.6 + 0.4 * fold; it.unfold *= fold }, false)
         if (glyph.unfold < 1) pen.fill(circlePath(at.x, at.y, 2.8 * (1 - glyph.unfold)), Shading.Color(palette.acc.color(glyph.alpha)))
-        val shown = smooth(0.15, 0.7, web) * glyph.alpha * glyph.unfold * (if (glyph.unknown) 0.45 else 1.0)
+        val shown = smooth(0.15, 0.7, web) * glyph.alpha * glyph.unfold
         if (shown <= 0.01) return
         val k = lightScale(glyph); val heat = work(glyph); val wait = waiting(glyph); val job = if (glyph.unknown) 0.0 else glyph.job
         val hue = palette.acc.mix(palette.hot, max(heat, wait * job))
