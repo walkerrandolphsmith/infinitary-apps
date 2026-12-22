@@ -164,6 +164,7 @@ const POLICY_FIXED_UNREAD = "abilityFixedPolicy";
 
 const DEVICE_FIELDS = [
   "awake",
+  "scheduler",
   "keepsOwnCopy",
   "updateWork",
   "updating",

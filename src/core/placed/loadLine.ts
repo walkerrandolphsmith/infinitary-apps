@@ -1578,6 +1578,7 @@ export function workLoadLine(
       line.reconsider();
       return {
         ...line.snapshot(),
+        ...(line.holdsRun() ? { holds: true as const } : {}),
         ...(request.endedKept ? { ended: line.endedRuns() } : {}),
         ...(placed ? { placed } : {}),
       };
