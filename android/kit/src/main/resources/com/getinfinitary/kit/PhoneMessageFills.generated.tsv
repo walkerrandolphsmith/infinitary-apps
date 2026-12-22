@@ -4397,6 +4397,9 @@ projectSummaryWorking	count	count
 projectsAddressDiffers		
 projectsAddressKept		
 projectsContributionBuildLocally	count,project	count
+projectsFolderHoldsSignIns	path	
+projectsFolderIsFile	path	
+projectsFolderNotBundled	path,reason	
 projectsHost		
 projectsMoveAfterNew	key	
 projectsMoveAfterRevive	key	

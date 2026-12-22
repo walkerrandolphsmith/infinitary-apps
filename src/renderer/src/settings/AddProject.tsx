@@ -1,8 +1,8 @@
+import { type DeviceView, deviceRunsWork, wordedDeviceLabel } from "@shared/devices";
 import { forgeOf } from "@shared/forge";
 import type { ForgeProject, ForgesView } from "@shared/forges";
 import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { type DeviceView, deviceRunsWork, wordedDeviceLabel } from "@shared/devices";
 import type { ProjectAccountRef, RepoSetupSpec, RepoView } from "@shared/repos";
 import { useEffect, useId, useState } from "react";
 import { mainMessageRefusal } from "../app/composer";
@@ -215,12 +215,12 @@ export function AddProject({
                 computer: result.copiedFrom.computer,
               })
             : result.initializedGit
-            ? m.settingsAddProjectAddedGit({ name: result.repo.name })
-            : result.leftFolder
-              ? m.settingsAddProjectAddedLeftFolder({ name: result.repo.name })
-              : result.created
-                ? m.settingsAddProjectAdded({ name: result.repo.name })
-                : m.settingsAddProjectAlreadyAdded({ name: result.repo.name });
+              ? m.settingsAddProjectAddedGit({ name: result.repo.name })
+              : result.leftFolder
+                ? m.settingsAddProjectAddedLeftFolder({ name: result.repo.name })
+                : result.created
+                  ? m.settingsAddProjectAdded({ name: result.repo.name })
+                  : m.settingsAddProjectAlreadyAdded({ name: result.repo.name });
       const failures = result.accountAccessFailed?.map(
         (account: ProjectAccountRef) =>
           accountChoices.find(

@@ -5542,6 +5542,9 @@
         <item quantity="many">%1$s مهمةً في %2$s تُنفَّذ الآن محليًا، دون طلب سحب.</item>
         <item quantity="other">%1$s مهمة في %2$s تُنفَّذ الآن محليًا، دون طلب سحب.</item>
     </plurals>
+    <string name="projectsFolderHoldsSignIns">يحوي %1$s عمليات تسجيل الدخول أو المفاتيح الخاصة بالتطبيق، وهي لا تُنسخ أبدًا: سمِّ مجلدًا لا يحويها.</string>
+    <string name="projectsFolderIsFile">‏%1$s ملف وليس مجلدًا: سمِّ مجلد المشروع.</string>
+    <string name="projectsFolderNotBundled">تعذّر تجميع %1$s: %2$s.</string>
     <string name="projectsHost">مستضيف المشروع</string>
     <string name="projectsMoveAfterNew">مشروع مستقل (%1$s)</string>
     <string name="projectsMoveAfterRevive">مشروعه المستقل مجددًا (%1$s)</string>

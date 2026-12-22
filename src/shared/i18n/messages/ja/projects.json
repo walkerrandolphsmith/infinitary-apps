@@ -5,6 +5,9 @@
     "plural": "count",
     "other": "{project} のタスク{count}件は、プルリクエストを作らずにローカルで作業するようになりました。"
   },
+  "projectsFolderHoldsSignIns": "{path} にはアプリ自身のサインインやキーが含まれており、それらはコピーされません。含まないフォルダを指定してください。",
+  "projectsFolderIsFile": "{path} はフォルダではなくファイルです。プロジェクトのフォルダを指定してください。",
+  "projectsFolderNotBundled": "{path} をバンドルできませんでした: {reason}。",
   "projectsHost": "プロジェクトのホスト",
   "projectsMoveAfterNew": "単独のプロジェクト（{key}）",
   "projectsMoveAfterRevive": "再び単独のプロジェクト（{key}）",
