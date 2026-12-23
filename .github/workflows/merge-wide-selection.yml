@@ -1,0 +1,47 @@
+name: Merge outcome unit rounds
+on:
+  push:
+    branches: [tmp/check-merge-wide-selection]
+permissions:
+  contents: read
+jobs:
+  rounds:
+    runs-on: macos-15
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the exact revision without the temporary workflow
+        run: |
+          git checkout --detach HEAD^1
+          git rev-parse HEAD
+          git merge-base origin/main HEAD
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: ./.github/actions/electron-download
+      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/browser-chromium
+      - name: Run the wide selection and three edited-file rounds serially
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: |
+          node --input-type=module <<'JS'
+          import { execFileSync, spawnSync } from 'node:child_process';
+          import { selectLocalUnits, runLocalUnits } from './scripts/unit-repeats.ts';
+          const git = (...args) => execFileSync('git',args,{encoding:'utf8'}).trim();
+          if (git('rev-parse','HEAD') !== '3f29e061c95a55e58c2c7e325c4be18f2d8df3b8') throw Error('Unexpected checkout');
+          const paths = git('diff','--name-only','origin/main...HEAD').split('\n');
+          const selected = selectLocalUnits(paths);
+          console.log(JSON.stringify(selected));
+          if (selected.repeat.length !== 14 || !selected.toBranchCheck.length) throw Error('Check selection');
+          process.exitCode = runLocalUnits(selected, undefined, args => {
+            const command = [...args, '--no-file-parallelism','--reporter=verbose'];
+            console.log('pnpm', ...command);
+            return spawnSync('pnpm',command,{stdio:'inherit'}).status;
+          }, lines => console.log(lines.join('\n')));
+          JS
