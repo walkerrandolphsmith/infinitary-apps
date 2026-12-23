@@ -1,12 +1,14 @@
 package com.getinfinitary.app.journeys
 
 import android.graphics.Rect
+import android.os.SystemClock
 import android.view.KeyEvent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.Direction
 import org.json.JSONObject
+import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
 import kotlin.math.abs
@@ -198,16 +200,34 @@ class PanelsTabJourney : TalkJourney() {
         appearances("panels-batches-controls", header("batches-panel"), "the Batches panel's title")
         val before = home("panel-batches-state", method = "GET")
         requireThat(before.isNull("paused"), "Nothing paused yet: $before")
-        pressPage("Pause")
-        requireWordsOnPage("Resume", "Paused, the panel offers Resume", 30_000)
-        val paused = home("panel-batches-state", method = "GET")
-        requireThat(!paused.isNull("paused"), "The tap paused the project's batches: $paused")
-        requireThat(paused.optInt("namedPanel") > 0, "Activity names the Batches panel: $paused")
-        picture("panels-batches-paused")
-        pressPage("Resume")
-        requireWordsOnPage("Pause", "Resumed, the panel offers Pause", 30_000)
-        val resumed = home("panel-batches-state", method = "GET")
-        requireThat(resumed.isNull("paused"), "Resume cleared the pause: $resumed")
+        val resume = Regex("^Resume$")
+        val lines = mutableListOf<String>()
+        for (round in 1..16) {
+            val settle = round % 2 == 0
+            val fast = (round - 1) % 4 >= 2
+            pressPage("Pause")
+            val t0 = SystemClock.uptimeMillis()
+            if (!fast) {
+                requireWordsOnPage("Resume", "Paused, the panel offers Resume", 30_000)
+                home("panel-batches-state", method = "GET")
+                picture("panels-batches-paused")
+            }
+            var found: Rect? = null
+            requireSoon("Nothing on the page says Resume", 30_000) { found = partAt(resume); found != null }
+            val foundMs = SystemClock.uptimeMillis() - t0
+            val at = if (settle) settled(resume, found!!) else found!!
+            val tapMs = SystemClock.uptimeMillis() - t0
+            device.click(at.centerX(), at.centerY())
+            device.waitForIdle()
+            val hit = soon(8_000) { home("panel-batches-state", method = "GET").isNull("paused") }
+            val after = pageParts().filter { it.words == "Resume" || it.words.startsWith("You paused") }.joinToString("; ")
+            lines += "round $round ${if (fast) "fast" else "journey"} timing, settle ${if (settle) "on" else "off"}: " +
+                "found $found at $foundMs ms, tapped (${at.centerX()}, ${at.centerY()}) at $tapMs ms, ${if (hit) "hit" else "MISS"}; after: $after"
+            if (!hit) pressPage("Resume")
+            requireWordsOnPage("Pause", "Resumed, the panel offers Pause", 30_000)
+            requireSoon("Resume cleared the pause", 30_000) { home("panel-batches-state", method = "GET").isNull("paused") }
+        }
+        fail("PROBE of the Resume press, not a journey failure:\n" + lines.joinToString("\n"))
         home("panel-batches-remove")
         requireThat(waitForGone(panelsTabSelector(), 30_000), "The tab leaves once the Batches runbook is off")
     }
