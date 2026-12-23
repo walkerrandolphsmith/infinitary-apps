@@ -85,17 +85,51 @@ import {
 } from "./repoFileSettings";
 import {
   cleanName,
-  exists,
   insideCheckoutRefusal,
-  isRealFolder,
   nameFromOrigin,
-  realPath,
-  remoteOf,
   sameOrInside,
   sameProject,
 } from "./repoFolders";
 import { forgetProjectServers, type HostRow, hostOf, hostRows, projectServers } from "./repoHosts";
+import { batchOf, noChecksOf, reviewGateOf } from "./repoRecords";
 import { applyRepositoryMove, planRepositoryMove, type RepositoryMove } from "./repositoryMove";
+
+/** A folder itself, never a link to one: a fleet-root index link is not a project's folder. */
+function isRealFolder(path: string): boolean {
+  try {
+    return lstatSync(path).isDirectory();
+  } catch {
+    return false;
+  }
+}
+
+function exists(path: string): boolean {
+  try {
+    lstatSync(path);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** The remote a folder's own git repository names as origin; undefined inside another repository. */
+async function remoteOf(dir: string): Promise<string | undefined> {
+  try {
+    if (realPath(await git(dir, ["rev-parse", "--show-toplevel"])) !== realPath(dir))
+      return undefined;
+    return (await git(dir, ["config", "--get", "remote.origin.url"])) || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function realPath(path: string): string {
+  try {
+    return realpathSync(path);
+  } catch {
+    return resolve(path);
+  }
+}
 
 /** A fleet-root link to a project folder: a junction on Windows (`folderLinkType`). */
 function linkFolder(target: string, path: string): void {
@@ -221,36 +255,6 @@ function fromRow(
     decisionCards: decisionCardsOf(row.decision_cards),
     ...(row.working_branch ? { workingBranch: row.working_branch } : {}),
   };
-}
-
-/** Whether the project's merges need a review; a garbled value reads as nothing said, so pull requests open ready. */
-function reviewGateOf(json: string): { reviewGate?: ReviewGateRecord } {
-  try {
-    const parsed = reviewGateRecordSchema.safeParse(JSON.parse(json));
-    return parsed.success ? { reviewGate: parsed.data } : {};
-  } catch {
-    return {};
-  }
-}
-
-/** The record that the project runs no checks; a garbled value reads as none, so checks hold. */
-function noChecksOf(json: string): { noChecks?: NoChecksRecord } {
-  try {
-    const parsed = noChecksRecordSchema.safeParse(JSON.parse(json));
-    return parsed.success ? { noChecks: parsed.data } : {};
-  } catch {
-    return {};
-  }
-}
-
-/** The saved line and open batch; a garbled value reads as none. */
-function batchOf(json: string): { batch?: BatchRecord } {
-  try {
-    const parsed = batchRecordSchema.safeParse(JSON.parse(json));
-    return parsed.success ? { batch: normalizeBatchRecord(parsed.data) } : {};
-  } catch {
-    return {};
-  }
 }
 
 function frozen<T>(value: T): T {
